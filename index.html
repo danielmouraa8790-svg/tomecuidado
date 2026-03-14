@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>⚠️ ATENÇÃO: INVASÃO EM CURSO</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #ff0000;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-shadow: 0 0 8px rgba(255, 0, 0, 0.8);
+        }
+
+        /* Efeito de glitch na tela */
+        #filtro-tv {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0,0,0,0.15), rgba(0,0,0,0.15) 1px, transparent 1px, transparent 2px);
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            border: 2px solid #330000;
+            background: rgba(10, 0, 0, 0.95);
+            padding: 20px;
+            box-shadow: 0 0 50px #ff000033;
+            z-index: 10;
+        }
+
+        .titulo {
+            font-size: 0.7rem;
+            color: #555;
+            text-align: center;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        #terminal {
+            height: 380px;
+            font-size: 1rem;
+            line-height: 1.6;
+            overflow: hidden;
+        }
+
+        .highlight { color: white; background: #ff0000; font-weight: bold; }
+        .info { color: #00ff00; } /* Verde para parecer que pegou dados reais */
+
+        @keyframes batida {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); filter: brightness(2); }
+            100% { transform: scale(1); }
+        }
+
+        .efeito-pancada { animation: batida 0.1s 3; }
+    </style>
+</head>
+<body onclick="executarInvasao()">
+
+    <div id="filtro-tv"></div>
+
+    <div class="container" id="painel">
+        <div class="titulo">CONEXÃO_ESTABELECIDA_IP_LOCAL</div>
+        <div id="terminal">
+            <p>> STATUS: <span class="info">AGUARDANDO VÍTIMA...</span></p>
+            <p style="color: #444; text-align: center; margin-top: 50px;">[ TOQUE PARA DESBLOQUEAR O SISTEMA ]</p>
+        </div>
+    </div>
+
+    <audio id="som-clique">
+        <source src="https://www.soundjay.com/buttons/sounds/button-11.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const terminal = document.getElementById('terminal');
+        const painel = document.getElementById('painel');
+        const som = document.getElementById('som-clique');
+        
+        const frases = [
+            "> Iniciando rastreamento de GPS...",
+            "> <span class='info'>Sinal encontrado: Mogi das Cruzes, SP</span>",
+            "> <span class='highlight'>VOCÊ MORA NO JD. CAMILA.</span>",
+            "> Já localizei o seu endereço exato...",
+            "> <span class='highlight'>EU SEI QUE VOCÊ ESTÁ NA RUA DA IGREJA.</span>",
+            "> <span class='highlight'>EU ESTOU OLHANDO PARA O SEU PORTÃO AZUL AGORA.</span>",
+            "> <span class='info'>Câmera frontal: ACESSADA.</span>",
+            "> <span class='info'>Microfone: GRAVANDO...</span>",
+            "> Eu estou rindo da sua cara de medo aqui fora.",
+            "> Não adianta trancar a porta.",
+            "> <span class='highlight'>EU VOU PEGAR VOCÊ AGORA.</span>",
+            "> DESLIGANDO O APARELHO EM 3... 2... 1..."
+        ];
+
+        let i = 0;
+        let rodando = false;
+
+        function vibrar(padrao) {
+            if (navigator.vibrate) navigator.vibrate(padrao);
+        }
+
+        function executarInvasao() {
+            if (rodando) return;
+            rodando = true;
+            som.play();
+            terminal.innerHTML = ""; // Limpa a mensagem inicial
+            proximaLinha();
+        }
+
+        function proximaLinha() {
+            if (i < frases.length) {
+                let p = document.createElement('p');
+                p.innerHTML = frases[i];
+                terminal.appendChild(p);
+                
+                // Vibrar e tremer nas partes pesadas
+                if (frases[i].includes("JD. CAMILA") || frases[i].includes("IGREJA")) {
+                    vibrar([200, 100, 200]);
+                    painel.classList.add('efeito-pancada');
+                    setTimeout(() => painel.classList.remove('efeito-pancada'), 300);
+                } else {
+                    vibrar(40);
+                }
+
+                i++;
+                // O tempo entre as frases diminui no final para dar pânico
+                let delay = i > 8 ? 1000 : 2200;
+                setTimeout(proximaLinha, delay);
+            } else {
+                // Final fatal
+                vibrar(4000);
+                document.body.style.backgroundColor = "red";
+                document.body.innerHTML = "<h1 style='color:black; font-size:3rem; text-align:center;'>ESTOU ENTRANDO.</h1>";
+            }
+        }
+    </script>
+</body>
+</html>
